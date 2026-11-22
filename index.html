@@ -1,47 +1,122 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Resume — Ignacio Aguirre</title>
-  <link rel="stylesheet" href="./style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Resume | Ignacio Aguirre</title>
+  <meta name="description" content="Resume for Ignacio Aguirre, Computer Science student focused on web development and cybersecurity.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
+
   <header class="topbar">
-    <div class="row">
+    <div class="topbar-inner">
+
       <div class="brand">
-        <span class="dot"></span>
-        <strong>Ignacio Aguirre</strong>
-        <span class="muted">Resume Viewer</span>
+        <span class="brand-accent"></span>
+
+        <div class="brand-copy">
+          <strong>Ignacio Aguirre</strong>
+          <span>Resume</span>
+        </div>
       </div>
 
-      <nav class="actions">
+      <nav class="actions" aria-label="Resume controls">
+
         <select id="picker" aria-label="Choose resume">
           <option value="./documents/%28C%29%20IgnacioAguirre%20Dev.pdf" selected>Software / Dev</option>
           <option value="./documents/%28C%29Ignacio%20Aguirre.pdf">QA / Machining</option>
         </select>
-        <a id="openBtn" class="btn" href="./documents/%28C%29%20IgnacioAguirre%20Dev.pdf" target="_blank" rel="noopener">Open PDF</a>
-        <a id="dlBtn" class="btn solid" href="./documents/%28C%29%20IgnacioAguirre%20Dev.pdf" download>Download</a>
-        <a class="btn ghost" href="https://ignacioaguirre.net/">Back</a>
+
+        <a
+          id="openBtn"
+          class="btn secondary"
+          href="./documents/%28C%29%20IgnacioAguirre%20Dev.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open PDF
+        </a>
+
+        <a
+          id="dlBtn"
+          class="btn primary"
+          href="./documents/%28C%29%20IgnacioAguirre%20Dev.pdf"
+          download
+        >
+          Download
+        </a>
+
+        <a
+          class="btn portfolio"
+          href="https://ignacio.pages.dev/"
+        >
+          Portfolio
+        </a>
+
       </nav>
+
     </div>
   </header>
 
+
   <main class="stage">
-    <!-- FULL-SCREEN viewer -->
-    <object id="pdf" class="pdf"
-            data="./documents/%28C%29%20IgnacioAguirre%20Dev.pdf#toolbar=1&navpanes=0&zoom=page-width"
-            type="application/pdf">
-      <p>Your browser can’t display the PDF.
-        <a id="fallbackLink" href="./documents/%28C%29%20IgnacioAguirre%20Dev.pdf" target="_blank" rel="noopener">Open it here</a>.
-      </p>
+
+    <object
+      id="pdf"
+      class="pdf"
+      data="./documents/%28C%29%20IgnacioAguirre%20Dev.pdf#toolbar=1&navpanes=0&zoom=page-width"
+      type="application/pdf"
+    >
+      <div class="fallback">
+        <p class="fallback-label">RESUME</p>
+        <h2>Can't display the PDF here.</h2>
+        <p>You can still open the full resume in a new tab.</p>
+
+        <a
+          id="fallbackLink"
+          href="./documents/%28C%29%20IgnacioAguirre%20Dev.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open resume
+        </a>
+      </div>
     </object>
+
   </main>
 
+
   <footer class="footer">
-    <small>© <span id="y"></span> Ignacio Aguirre • <a href="https://github.com/nacho185" target="_blank" rel="noopener">GitHub</a></small>
+    <div class="footer-inner">
+      <small>© <span id="y"></span> Ignacio Aguirre</small>
+
+      <div class="footer-links">
+        <a
+          href="https://github.com/nacho185"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <a href="https://ignacio.pages.dev/">
+          Portfolio
+        </a>
+      </div>
+    </div>
   </footer>
 
+
   <script src="./script.js"></script>
+
 </body>
 </html>

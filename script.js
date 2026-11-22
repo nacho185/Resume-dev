@@ -1,20 +1,26 @@
-document.getElementById('y').textContent = new Date().getFullYear();
+const year = document.getElementById("y");
+const picker = document.getElementById("picker");
+const pdf = document.getElementById("pdf");
+const openBtn = document.getElementById("openBtn");
+const downloadBtn = document.getElementById("dlBtn");
+const fallbackLink = document.getElementById("fallbackLink");
 
-const picker   = document.getElementById('picker');
-const pdf      = document.getElementById('pdf');
-const openBtn  = document.getElementById('openBtn');
-const dlBtn    = document.getElementById('dlBtn');
-const fallback = document.getElementById('fallbackLink');
+year.textContent = new Date().getFullYear();
 
-// Use Chrome/Edge's "page-width" zoom so the PDF fills the width.
-const PARAMS = '#toolbar=1&navpanes=0&zoom=page-width';
+const pdfSettings = "#toolbar=1&navpanes=0&zoom=page-width";
 
-function setSrc(url){
-  pdf.data      = url + PARAMS;
-  openBtn.href  = url;
-  dlBtn.href    = url;
-  if (fallback) fallback.href = url;
+function changeResume(file) {
+  pdf.data = file + pdfSettings;
+  openBtn.href = file;
+  downloadBtn.href = file;
+
+  if (fallbackLink) {
+    fallbackLink.href = file;
+  }
 }
 
-picker.addEventListener('change', e => setSrc(e.target.value));
-setSrc(picker.value);
+picker.addEventListener("change", function () {
+  changeResume(picker.value);
+});
+
+changeResume(picker.value);
